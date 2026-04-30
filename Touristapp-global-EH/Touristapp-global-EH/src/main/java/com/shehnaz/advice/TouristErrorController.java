@@ -1,0 +1,33 @@
+package com.shehnaz.advice;
+
+import com.shehnaz.exception.TouristNotFoundException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.LocalDateTime;
+
+@RestControllerAdvice
+public class TouristErrorController
+{
+    @ExceptionHandler(TouristNotFoundException.class)
+    public ResponseEntity<ErrorDetails> handleTouristNotFoundException(TouristNotFoundException ex)
+    {
+        ErrorDetails details=new ErrorDetails();
+        details.setMessage(ex.getMessage());
+        details.setStatusCode(404);
+        details.setTimestamp(LocalDateTime.now());
+        return new ResponseEntity<ErrorDetails>(details, HttpStatus.BAD_REQUEST);
+    }
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorDetails> handleException(Exception ex)
+    {
+        ErrorDetails details=new ErrorDetails();
+        details.setMessage("Some Problem Occurred");
+        details.setStatusCode(404);
+        details.setTimestamp(LocalDateTime.now());
+        return new ResponseEntity<ErrorDetails>(details, HttpStatus.BAD_REQUEST);
+    }
+
+}
